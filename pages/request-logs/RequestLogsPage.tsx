@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { LoaderCircle, RefreshCw, ScrollText, Trash2 } from "lucide-react";
+import { Download, LoaderCircle, RefreshCw, ScrollText, Trash2 } from "lucide-react";
 import { configApi, usageApi } from "@code-proxy/api-client";
 import type {
   ClearUsageLogsPayload,
@@ -23,6 +23,7 @@ import { DataTable } from "@code-proxy/ui";
 import { ErrorDetailModal, LogContentModal } from "@features/log-content-viewer";
 import { ModelTag } from "@features/model-tags";
 import { RequestLogsFilters } from "./RequestLogsFilters";
+import { exportSummaryCsv } from "./exportSummaryCsv";
 import type { SearchableCheckboxMultiSelectOption } from "@code-proxy/ui";
 import {
   buildRequestLogKeyOptions,
@@ -579,6 +580,16 @@ export function RequestLogsPage() {
                 className={loading ? "motion-reduce:animate-none motion-safe:animate-spin" : ""}
                 aria-hidden="true"
               />
+            </button>
+            <button
+              type="button"
+              onClick={() => exportSummaryCsv(rawItems)}
+              disabled={loading || rawItems.length === 0}
+              aria-label={t("request_logs.export_csv")}
+              title={t("request_logs.export_csv")}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-slate-100 text-slate-600 transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/35 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-800 dark:text-white/70 dark:hover:bg-neutral-700"
+            >
+              <Download size={14} aria-hidden="true" />
             </button>
           </div>
         </div>

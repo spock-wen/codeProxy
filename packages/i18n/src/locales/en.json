@@ -2766,7 +2766,8 @@
     "no_data_desc": "Try another range or clear filters.",
     "calls_count": "{{formattedCount}} calls",
     "calls_sorted_hint": "Sorted by calls in the current log range",
-    "unrestricted": "Any"
+    "unrestricted": "Any",
+    "export_csv": "Export CSV"
   },
   "ccswitch": {
     "import_to_ccswitch": "Import to CC Switch",
@@ -3049,7 +3050,15 @@
     "edit_key_quota": "Edit Key quota",
     "key_quota_title": "Key sub-quota",
     "key_quota_account_hint": "Key limits may not exceed a configured account limit.",
-    "quota_validation_failed": "Please correct the quota values before saving."
+    "quota_validation_failed": "Please correct the quota values before saving.",
+    "filter_name_placeholder": "Filter by name",
+    "filter_name_search": "Search names...",
+    "clear_name_filter": "Clear name filter",
+    "filter_key_placeholder": "Filter by key",
+    "filter_channel_group_placeholder": "Filter by channel group",
+    "filter_channel_group_search": "Search channel groups...",
+    "clear_channel_group_filter": "Clear channel group filter",
+    "reset_filters": "Reset filters"
   },
   "api_key_permissions_page": {
     "title": "Portal Account Permissions",
