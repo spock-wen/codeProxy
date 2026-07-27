@@ -3035,7 +3035,8 @@
     "no_data_desc": "调整时间范围或筛选条件后再试",
     "calls_count": "{{formattedCount}} 次调用",
     "calls_sorted_hint": "按当前日志范围内的调用次数排序",
-    "unrestricted": "不限"
+    "unrestricted": "不限",
+    "export_csv": "导出 CSV"
   },
   "ccswitch": {
     "import_to_ccswitch": "导入到 CC Switch",
@@ -3313,7 +3314,15 @@
     "edit_key_quota": "编辑 Key 配额",
     "key_quota_title": "Key 子配额",
     "key_quota_account_hint": "Key 配额不能超过已配置的账号上限。",
-    "quota_validation_failed": "请先修正配额输入再保存。"
+    "quota_validation_failed": "请先修正配额输入再保存。",
+    "filter_name_placeholder": "按名称筛选",
+    "filter_name_search": "搜索名称...",
+    "clear_name_filter": "清除名称筛选",
+    "filter_key_placeholder": "按密钥筛选",
+    "filter_channel_group_placeholder": "按渠道分组筛选",
+    "filter_channel_group_search": "搜索渠道分组...",
+    "clear_channel_group_filter": "清除渠道分组筛选",
+    "reset_filters": "重置筛选"
   },
   "api_key_permissions_page": {
     "title": "门户账号权限",

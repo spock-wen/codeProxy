@@ -58,6 +58,22 @@ import {
   limitsToPeriodSpendingDraft,
   periodSpendingDraftToLimits,
 } from "@features/period-spending";
+import { ApiKeysFilters } from "./components/ApiKeysFilters";
+import type { SearchableCheckboxMultiSelectOption } from "@code-proxy/ui";
+
+function normalizeFilterSelection(
+  selected: string[],
+  allowedOptions: SearchableCheckboxMultiSelectOption[],
+): string[] | null {
+  const allowed = allowedOptions.map((o) => o.value);
+  if (allowed.length === 0) return [];
+  const allowedSet = new Set(allowed);
+  const normalized = selected.filter(
+    (item, index) => allowedSet.has(item) && selected.indexOf(item) === index,
+  );
+  if (normalized.length === allowed.length) return null;
+  return normalized;
+}
 
 export function ApiKeysPage({
   endUserId,
@@ -78,6 +94,11 @@ export function ApiKeysPage({
   const [entries, setEntries] = useState<ApiKeyEntry[]>([]);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set());
   const [loading, setLoading] = useState(true);
+
+  /* ─── filter state ─── */
+  const [filterSelectedNames, setFilterSelectedNames] = useState<string[] | null>(null);
+  const [filterSelectedKeys, setFilterSelectedKeys] = useState<string[] | null>(null);
+  const [filterSelectedChannelGroups, setFilterSelectedChannelGroups] = useState<string[] | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [rotateIndex, setRotateIndex] = useState<number | null>(null);
@@ -288,6 +309,83 @@ export function ApiKeysPage({
 
   const selectedPermissionProfile = (profileId: string) =>
     profileId ? (permissionProfileById.get(profileId) ?? null) : null;
+
+  /* ─── filter options & logic ─── */
+
+  const nameOptions = useMemo<SearchableCheckboxMultiSelectOption[]>(() => {
+    const names = new Set<string>();
+    entries.forEach((e) => names.add(e.name || ""));
+    return Array.from(names)
+      .sort((a, b) => {
+        if (!a) return 1;
+        if (!b) return -1;
+        return a.localeCompare(b);
+      })
+      .map((n) => ({
+        value: n,
+        label: n || t("api_keys_page.unnamed"),
+        searchText: n || t("api_keys_page.unnamed"),
+      }));
+  }, [entries, t]);
+
+  const filterKeyOptions = useMemo<SearchableCheckboxMultiSelectOption[]>(() => {
+    return entries.map((e) => ({
+      value: e.key,
+      label: `${e.name || t("api_keys_page.unnamed")} (${maskApiKey(e.key)})`,
+      searchText: `${e.name || ""} ${e.key}`,
+    }));
+  }, [entries, t]);
+
+  const channelGroupOptions = useMemo<SearchableCheckboxMultiSelectOption[]>(() => {
+    const groups = new Set<string>();
+    entries.forEach((e) => e["allowed-channel-groups"]?.forEach((g) => groups.add(g)));
+    return Array.from(groups)
+      .sort()
+      .map((g) => ({ value: g, label: g, searchText: g }));
+  }, [entries]);
+
+  const hasActiveFilters =
+    filterSelectedNames !== null ||
+    filterSelectedKeys !== null ||
+    filterSelectedChannelGroups !== null;
+
+  const resetFilters = useCallback(() => {
+    setFilterSelectedNames(null);
+    setFilterSelectedKeys(null);
+    setFilterSelectedChannelGroups(null);
+  }, []);
+
+  const clearNamesFilter = useCallback(() => setFilterSelectedNames(null), []);
+  const clearKeysFilter = useCallback(() => setFilterSelectedKeys(null), []);
+  const clearChannelGroupsFilter = useCallback(() => setFilterSelectedChannelGroups(null), []);
+
+  const filteredEntries = useMemo(() => {
+    return entries.filter((entry) => {
+      if (filterSelectedNames && !filterSelectedNames.includes(entry.name || "")) return false;
+      if (filterSelectedKeys && !filterSelectedKeys.includes(entry.key)) return false;
+      if (filterSelectedChannelGroups?.length) {
+        const entryGroups = entry["allowed-channel-groups"] || [];
+        if (entryGroups.length === 0) return false;
+        if (!filterSelectedChannelGroups.some((g) => entryGroups.includes(g))) return false;
+      }
+      return true;
+    });
+  }, [entries, filterSelectedNames, filterSelectedKeys, filterSelectedChannelGroups]);
+
+  /* ─── index lookup by key (for filtered → original mapping) ─── */
+
+  const entryIndexByKey = useMemo(
+    () => new Map(entries.map((e, i) => [e.key, i])),
+    [entries],
+  );
+
+  const resolveOriginalIndex = useCallback(
+    (filteredIndex: number) => {
+      const entry = filteredEntries[filteredIndex];
+      return entry ? (entryIndexByKey.get(entry.key) ?? -1) : -1;
+    },
+    [filteredEntries, entryIndexByKey],
+  );
 
   const selectedEntries = useMemo(
     () => entries.filter((entry) => selectedKeys.has(entry.key)),
@@ -820,14 +918,14 @@ export function ApiKeysPage({
         someRowsSelected,
         onSelectAll: handleSelectAll,
         onSelectRow: handleSelectRow,
-        onToggleDisable: (index) => void handleToggleDisable(index),
+        onToggleDisable: (index) => void handleToggleDisable(resolveOriginalIndex(index)),
         onViewUsage: handleViewUsage,
         onCopy: (key) => void handleCopy(key),
         onImportToCcSwitch: handleOpenCcSwitchImport,
-        onRotate: setRotateIndex,
-        onEdit: handleOpenEdit,
-        onDelete: handleOpenDelete,
-        onResetDailySpending: (index) => void handleResetDailySpending(index),
+        onRotate: (index) => setRotateIndex(resolveOriginalIndex(index)),
+        onEdit: (index) => handleOpenEdit(resolveOriginalIndex(index)),
+        onDelete: (index) => handleOpenDelete(resolveOriginalIndex(index)),
+        onResetDailySpending: (index) => void handleResetDailySpending(resolveOriginalIndex(index)),
         onViewResetHistory: (entry) => void handleViewResetHistory(entry),
         resettingDailySpendingKey,
         accountScoped: Boolean(endUserIdFilter),
@@ -845,6 +943,7 @@ export function ApiKeysPage({
       handleViewResetHistory,
       handleSelectAll,
       handleSelectRow,
+      resolveOriginalIndex,
       t,
       selectedKeys,
       allRowsSelected,
@@ -936,9 +1035,27 @@ export function ApiKeysPage({
     />
   ) : (
     <div className="space-y-3 md:flex md:min-h-0 md:flex-1 md:flex-col">
+      <ApiKeysFilters
+        nameOptions={nameOptions}
+        selectedNames={filterSelectedNames}
+        onNamesChange={(v) => setFilterSelectedNames(normalizeFilterSelection(v, nameOptions))}
+        onNamesClear={clearNamesFilter}
+        keyOptions={filterKeyOptions}
+        selectedKeys={filterSelectedKeys}
+        onKeysChange={(v) => setFilterSelectedKeys(normalizeFilterSelection(v, filterKeyOptions))}
+        onKeysClear={clearKeysFilter}
+        channelGroupOptions={channelGroupOptions}
+        selectedChannelGroups={filterSelectedChannelGroups}
+        onChannelGroupsChange={(v) =>
+          setFilterSelectedChannelGroups(normalizeFilterSelection(v, channelGroupOptions))
+        }
+        onChannelGroupsClear={clearChannelGroupsFilter}
+        onResetFilters={resetFilters}
+        hasActiveFilters={hasActiveFilters}
+      />
       <DataTable<ApiKeyEntry>
         tableId="api-keys"
-        rows={entries}
+        rows={filteredEntries}
         columns={apiKeyColumns}
         rowKey={(row) => row.key}
         rowHeight={52}
