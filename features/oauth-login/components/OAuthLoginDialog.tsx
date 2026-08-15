@@ -77,6 +77,11 @@ const PROVIDERS: { id: OAuthProvider; titleKey: string; hintKey: string }[] = [
     titleKey: "oauth.providers.qwen.title",
     hintKey: "oauth.providers.qwen.hint",
   },
+  {
+    id: "cursor",
+    titleKey: "oauth.providers.cursor.title",
+    hintKey: "oauth.providers.cursor.hint",
+  },
 ];
 
 const PROVIDER_TAB_IDS = PROVIDERS.map((p) => p.id);

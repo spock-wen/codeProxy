@@ -4030,6 +4030,10 @@
       "qwen": {
         "title": "Qwen OAuth",
         "hint": "如果服务端支持，会自动保存认证文件。"
+      },
+      "cursor": {
+        "title": "Cursor OAuth",
+        "hint": "打开链接在浏览器完成 Cursor 授权，服务端轮询并自动保存认证文件。"
       }
     }
   },

@@ -3,6 +3,7 @@ import iconAntigravity from "@code-proxy/assets/icons/antigravity.svg";
 import iconClaude from "@code-proxy/assets/icons/claude.svg";
 import iconCline from "@code-proxy/assets/icons/cline.svg";
 import iconCodex from "@code-proxy/assets/icons/codex.svg";
+import iconCursor from "@code-proxy/assets/icons/cursor.svg";
 import iconDeepseek from "@code-proxy/assets/icons/deepseek.svg";
 import iconGemini from "@code-proxy/assets/icons/gemini.svg";
 import iconGlm from "@code-proxy/assets/icons/glm.svg";
@@ -30,6 +31,8 @@ const VENDOR_ICONS: Record<string, { light: string; dark: string }> = {
   claude: { light: iconClaude, dark: iconClaude },
   cline: { light: iconCline, dark: iconCline },
   codex: { light: iconCodex, dark: iconCodex },
+  cursor: { light: iconCursor, dark: iconCursor },
+  composer: { light: iconCursor, dark: iconCursor },
   deepseek: { light: iconDeepseek, dark: iconDeepseek },
   gemini: { light: iconGemini, dark: iconGemini },
   "gemini-cli": { light: iconGemini, dark: iconGemini },

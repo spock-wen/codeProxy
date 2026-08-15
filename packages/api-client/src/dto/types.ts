@@ -316,7 +316,8 @@ export type OAuthProvider =
   | "xai"
   | "gemini-cli"
   | "kimi"
-  | "qwen";
+  | "qwen"
+  | "cursor";
 
 export interface OAuthStartResponse {
   url: string;
