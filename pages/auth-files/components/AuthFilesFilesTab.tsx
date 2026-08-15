@@ -1492,7 +1492,8 @@ export function AuthFilesFilesTab({
                       normalized === "antigravity" ||
                       normalized === "gemini-cli" ||
                       normalized === "kimi" ||
-                      normalized === "qwen"
+                      normalized === "qwen" ||
+                        normalized === "cursor"
                         ? (normalized as OAuthDialogTab)
                         : "codex";
                     setOauthDialogDefaultTab(oauthTab);

@@ -4197,6 +4197,10 @@
       "qwen": {
         "title": "Qwen OAuth",
         "hint": "If supported by the server, the auth file is saved automatically."
+      },
+      "cursor": {
+        "title": "Cursor OAuth",
+        "hint": "Open the link and approve Cursor in the browser; the server polls and saves the auth file automatically."
       }
     }
   },
