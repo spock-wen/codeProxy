@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { oauthApi, vertexApi } from "@code-proxy/api-client";
 import type {
+  CursorApiKeyAuthResponse,
   IFlowCookieAuthResponse,
   OAuthProvider,
 } from "@code-proxy/api-client";
@@ -145,6 +146,11 @@ export function OAuthLoginDialog({
   const [iflowResult, setIflowResult] =
     useState<IFlowCookieAuthResponse | null>(null);
 
+  const [cursorApiKey, setCursorApiKey] = useState("");
+  const [cursorApiKeyLoading, setCursorApiKeyLoading] = useState(false);
+  const [cursorApiKeyResult, setCursorApiKeyResult] =
+    useState<CursorApiKeyAuthResponse | null>(null);
+
   const [vertexFileName, setVertexFileName] = useState("");
   const [vertexLocation, setVertexLocation] = useState("");
   const [vertexLoading, setVertexLoading] = useState(false);
@@ -178,6 +184,9 @@ export function OAuthLoginDialog({
     setIflowCookie("");
     setIflowLoading(false);
     setIflowResult(null);
+    setCursorApiKey("");
+    setCursorApiKeyLoading(false);
+    setCursorApiKeyResult(null);
     setVertexFileName("");
     setVertexLocation("");
     setVertexLoading(false);
@@ -520,6 +529,36 @@ export function OAuthLoginDialog({
     }
   }, [iflowCookie, notify, onAuthorized, proxyOptions, t]);
 
+
+  const submitCursorApiKey = useCallback(async () => {
+    const apiKey = cursorApiKey.trim();
+    if (!apiKey) {
+      notify({ type: "info", message: t("oauth.enter_cursor_api_key") });
+      return;
+    }
+    setCursorApiKeyLoading(true);
+    setCursorApiKeyResult(null);
+    try {
+      const res = await oauthApi.cursorApiKeyAuth(apiKey, proxyOptions());
+      setCursorApiKeyResult(res);
+      notify({
+        type: res.status === "ok" ? "success" : "error",
+        message:
+          res.status === "ok"
+            ? t("oauth.import_success")
+            : res.error || t("oauth.import_failed"),
+      });
+      if (res.status === "ok") onAuthorized?.();
+    } catch (err: unknown) {
+      notify({
+        type: "error",
+        message: getErrorMessage(err) || t("oauth.import_failed"),
+      });
+    } finally {
+      setCursorApiKeyLoading(false);
+    }
+  }, [cursorApiKey, notify, onAuthorized, proxyOptions, t]);
+
   const onVertexFileChange = useCallback(
     async (file: File | null) => {
       if (!file) return;
@@ -624,6 +663,44 @@ export function OAuthLoginDialog({
                     : "oauth.xai_endpoint_build_hint",
                 )}
               </p>
+            </div>
+          ) : null}
+
+          {provider === "cursor" ? (
+            <div className="mb-3 grid gap-2 rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-950/60">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/55">
+                {t("oauth.cursor_apikey_section")}
+              </p>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <TextInput
+                  value={cursorApiKey}
+                  onChange={(e) => setCursorApiKey(e.currentTarget.value)}
+                  placeholder={t("oauth.cursor_apikey_placeholder")}
+                  aria-label={t("oauth.cursor_apikey_section")}
+                />
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => void submitCursorApiKey()}
+                  disabled={cursorApiKeyLoading}
+                  className="shrink-0"
+                >
+                  <ShieldCheck size={14} />
+                  {cursorApiKeyLoading
+                    ? t("oauth.importing")
+                    : t("oauth.import")}
+                </Button>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-white/60">
+                {t("oauth.cursor_apikey_hint")}
+              </p>
+              {cursorApiKeyResult && cursorApiKeyResult.status === "ok" ? (
+                <p className="text-xs text-emerald-600 dark:text-emerald-400">
+                  {t("oauth.cursor_apikey_success", {
+                    email: cursorApiKeyResult.email || cursorApiKeyResult.user_id || "",
+                  })}
+                </p>
+              ) : null}
             </div>
           ) : null}
 
