@@ -43,6 +43,7 @@ export type OAuthDialogTab =
   | "gemini-cli"
   | "kimi"
   | "qwen"
+  | "cursor"
   | "iflow"
   | "vertex";
 
@@ -1238,6 +1239,7 @@ export const TYPE_BADGE_CLASSES: Record<string, string> = {
   codex: "bg-orange-50 text-orange-800 dark:bg-orange-500/15 dark:text-orange-200",
   antigravity: "bg-teal-50 text-teal-800 dark:bg-teal-500/15 dark:text-teal-200",
   iflow: "bg-violet-50 text-violet-800 dark:bg-violet-500/15 dark:text-violet-200",
+  cursor: "bg-fuchsia-50 text-fuchsia-800 dark:bg-fuchsia-500/15 dark:text-fuchsia-200",
   vertex: "bg-cyan-50 text-cyan-800 dark:bg-cyan-500/15 dark:text-cyan-200",
   empty: "bg-slate-50 text-slate-600 dark:bg-white/10 dark:text-white/70",
   unknown: "bg-slate-50 text-slate-600 dark:bg-white/10 dark:text-white/70",

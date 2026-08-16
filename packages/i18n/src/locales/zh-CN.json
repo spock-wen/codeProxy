@@ -3975,6 +3975,11 @@
     "iflow_hint_success": "导入成功：{{path}}",
     "iflow_hint_failed": "导入失败：{{error}}",
     "enter_cookie": "请输入 Cookie",
+    "enter_cursor_api_key": "请输入 Cursor API Key",
+    "cursor_apikey_section": "通过 API Key 导入",
+    "cursor_apikey_placeholder": "crsr_...",
+    "cursor_apikey_hint": "浏览器登录的替代方式：粘贴 Cursor Dashboard 生成的 API Key，服务端自动兑换会话令牌并定时续期。",
+    "cursor_apikey_success": "已导入账号：{{email}}",
     "import_success": "导入成功",
     "import_failed": "导入失败",
     "vertex_import_success": "Vertex 凭证导入成功",
@@ -4030,6 +4035,10 @@
       "qwen": {
         "title": "Qwen OAuth",
         "hint": "如果服务端支持，会自动保存认证文件。"
+      },
+      "cursor": {
+        "title": "Cursor OAuth",
+        "hint": "打开链接在浏览器完成 Cursor 授权，服务端轮询并自动保存认证文件。"
       }
     }
   },

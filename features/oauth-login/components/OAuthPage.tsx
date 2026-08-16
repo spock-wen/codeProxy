@@ -73,6 +73,11 @@ const PROVIDERS: { id: OAuthProvider; titleKey: string; hintKey: string }[] = [
     titleKey: "oauth.providers.qwen.title",
     hintKey: "oauth.providers.qwen.hint",
   },
+  {
+    id: "cursor",
+    titleKey: "oauth.providers.cursor.title",
+    hintKey: "oauth.providers.cursor.hint",
+  },
 ];
 
 const manualCodeProvider = (provider: OAuthProvider) => provider === "xai";

@@ -1,5 +1,6 @@
 import { apiClient } from "../client/client";
 import type {
+  CursorApiKeyAuthResponse,
   IFlowCookieAuthResponse,
   OAuthCallbackResponse,
   OAuthProvider,
@@ -93,6 +94,13 @@ export const oauthApi = {
     const proxyId = normalizeString(options?.proxyId);
     return apiClient.post<IFlowCookieAuthResponse>("/iflow-auth-url", {
       cookie,
+      ...(proxyId ? { proxy_id: proxyId } : {}),
+    });
+  },
+  cursorApiKeyAuth: (apiKey: string, options?: { proxyId?: string }) => {
+    const proxyId = normalizeString(options?.proxyId);
+    return apiClient.post<CursorApiKeyAuthResponse>("/cursor-auth-url", {
+      api_key: apiKey,
       ...(proxyId ? { proxy_id: proxyId } : {}),
     });
   },

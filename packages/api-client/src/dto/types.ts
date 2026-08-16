@@ -316,7 +316,8 @@ export type OAuthProvider =
   | "xai"
   | "gemini-cli"
   | "kimi"
-  | "qwen";
+  | "qwen"
+  | "cursor";
 
 export interface OAuthStartResponse {
   url: string;
@@ -338,6 +339,16 @@ export interface IFlowCookieAuthResponse {
   error?: string;
   saved_path?: string;
   email?: string;
+  expired?: string;
+  type?: string;
+}
+
+export interface CursorApiKeyAuthResponse {
+  status: "ok" | "error";
+  error?: string;
+  saved_path?: string;
+  email?: string;
+  user_id?: string;
   expired?: string;
   type?: string;
 }

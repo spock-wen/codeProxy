@@ -3793,6 +3793,11 @@
     "iflow_hint_success": "Import successful: {{path}}",
     "iflow_hint_failed": "Import failed: {{error}}",
     "enter_cookie": "Please enter the Cookie",
+    "enter_cursor_api_key": "Please enter the Cursor API key",
+    "cursor_apikey_section": "Import via API key",
+    "cursor_apikey_placeholder": "crsr_...",
+    "cursor_apikey_hint": "Alternative to browser login: paste a Cursor Dashboard API key. The server exchanges it for a session token and refreshes it automatically.",
+    "cursor_apikey_success": "Imported account: {{email}}",
     "import_success": "Import successful",
     "import_failed": "Import failed",
     "vertex_import_success": "Vertex credential imported successfully",
@@ -3848,6 +3853,10 @@
       "qwen": {
         "title": "Qwen OAuth",
         "hint": "If supported by the server, the auth file is saved automatically."
+      },
+      "cursor": {
+        "title": "Cursor OAuth",
+        "hint": "Open the link and approve Cursor in the browser; the server polls and saves the auth file automatically."
       }
     }
   },
