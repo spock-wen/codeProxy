@@ -673,6 +673,8 @@ export function OAuthLoginDialog({
               </p>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <TextInput
+                  type="password"
+                  autoComplete="off"
                   value={cursorApiKey}
                   onChange={(e) => setCursorApiKey(e.currentTarget.value)}
                   placeholder={t("oauth.cursor_apikey_placeholder")}
@@ -830,10 +832,14 @@ export function OAuthLoginDialog({
     },
     [
       copyLink,
+      cursorApiKey,
+      cursorApiKeyLoading,
+      cursorApiKeyResult,
       openLink,
       startAuth,
       states,
       submitCallback,
+      submitCursorApiKey,
       t,
       updateProviderState,
     ],
