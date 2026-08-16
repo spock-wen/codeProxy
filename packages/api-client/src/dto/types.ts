@@ -343,6 +343,16 @@ export interface IFlowCookieAuthResponse {
   type?: string;
 }
 
+export interface CursorApiKeyAuthResponse {
+  status: "ok" | "error";
+  error?: string;
+  saved_path?: string;
+  email?: string;
+  user_id?: string;
+  expired?: string;
+  type?: string;
+}
+
 export interface UsageSummaryItem {
   person_name: string;
   api_key: string;
